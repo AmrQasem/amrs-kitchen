@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amr's Kitchen · كتاب الوصفات</title>
+<meta name="description" content="Amr's Kitchen: وصفات مصرية وعربية وعالمية بنسختين، العادية ولو فودماب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1d1b18,#f3efe6);--mut:light-dark(#6b665d,#a9a294);--line:light-dark(#e7e2d8,#2f2b24);--card:light-dark(#faf8f3,#1e1b16);--acc:#e9a800;--warn:light-dark(#c8352b,#ef6b5f);--lf:light-dark(#15603a,#8fdcb0);--lfbg:light-dark(#e6f4ec,#13281c);--board:light-dark(#f1ede4,#0d0c0a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select{font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;width:100%}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,14px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:700 20px "Readex Pro",sans-serif;text-decoration:none}.brand span{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 80px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.chip{min-height:36px;padding:0 12px;border-radius:20px;font-size:14px;flex:none}
+.small{font-size:13px;color:var(--mut)}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,5vw,44px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--acc)}
+.card h3{font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mut);align-items:center}
+.b{border-radius:20px;padding:1px 9px;font-size:12px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.b.lf{background:var(--lfbg);color:var(--lf);border-color:transparent}
+.b.no{color:var(--warn)}
+.rhead{display:grid;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.rhead h1{font-size:clamp(28px,5vw,42px)}
+.hook{font-size:18px;color:var(--mut)}
+.ver{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ver button{border:0;border-radius:0;min-width:120px}
+.ver button.lfon{background:var(--lf);color:var(--bg)}
+.stepper{display:inline-flex;align-items:center;gap:6px}.stepper button{min-width:44px;padding:0}
+.cols{display:grid;gap:22px;margin-top:18px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.sec h2{font-size:22px;margin:4px 0 10px}
+.ing{list-style:none;margin:0;padding:0;display:grid}
+.ing li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.ing input{width:22px;height:22px;margin-top:3px}
+.ing li.done span{text-decoration:line-through;color:var(--mut)}
+.ing .q{font-weight:600;white-space:nowrap}
+.grp{font:600 14px "Readex Pro",sans-serif;color:var(--acc);margin:14px 0 2px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font:700 18px "Readex Pro",sans-serif;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.why{margin-top:6px;background:var(--board);border-radius:10px;padding:8px 12px;font-size:15px}
+.why b{color:var(--acc)}
+.box{border-radius:14px;padding:14px 16px;margin-top:14px}
+.box.lf{background:var(--lfbg)}
+.box.lf h3{color:var(--lf);font-size:17px;margin-bottom:6px}
+.swap{display:grid;gap:2px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--lf) 25%,transparent)}
+.swap .ft{font-weight:600}.swap s{color:var(--warn)}
+.box.plain{background:var(--card);border:1px solid var(--line)}
+.box.warn{background:light-dark(#fde6e3,#3a1714)}
+footer{text-align:center;padding:24px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+@media print{header,footer,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#" id="brand">Amr's <span>Kitchen</span></a>
+  <div class="row"><button id="langBtn" aria-label="Language">EN</button></div>
+</header>
+<main class="wrap" id="app"><p class="small">…</p></main>
+<footer>Amr's Kitchen</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='ar';try{lang=localStorage.getItem('ak-lang')||'ar'}catch(e){}
+const T={
+ ar:{book:'كتاب الوصفات',recipes:'وصفة',search:'دوّر على أكلة أو مكوّن',all:'الكل',lfOnly:'ليها نسخة لو فودماب بس',
+  cui:{egyptian:'مصري',saudi:'سعودي',arab:'عربي',world:'عالمي',twist:'افتكاسات',basics:'أساسيات'},
+  course:{'':'كل الأنواع',breakfast:'فطار',main:'طبق رئيسي',side:'أطباق جانبية',soup:'شوربة',salad:'سلطة',sauce:'صوصات',bread:'عيش ومخبوزات',dessert:'حلويات',snack:'سناكس',drink:'مشروبات',basic:'أساسيات'},
+  diff:{easy:'سهلة',medium:'متوسطة',hard:'محتاجة تركيز'},
+  min:'دقيقة',serves:'أفراد',prep:'تحضير',cook:'طبخ',reg:'العادية',lf:'لو فودماب',ing:'المقادير',steps:'الطريقة',why:'ليه؟',
+  swaps:'اللي اتغيّر في نسخة اللو فودماب',noLf:'مفيش نسخة لو فودماب أمينة للأكلة دي',alt:'بديل قريب',tips:'نصايح',video:'فكرة التصوير',
+  back:'كل الوصفات',loading:'بيحمّل الوصفات…',noRes:'مفيش نتايج.',err:'الوصفات محملتش. جرّب تعمل ريفرش.',lfCheck:'شيّك الحصص على تطبيق Monash.',print:'اطبع',twists:'لو عملنا…؟',twLf:'لو فودماب'},
+ en:{book:'Recipe Book',recipes:'recipes',search:'Search a dish or ingredient',all:'All',lfOnly:'Has a low-FODMAP version',
+  cui:{egyptian:'Egyptian',saudi:'Saudi',arab:'Arab',world:'International',twist:'Twists',basics:'Basics'},
+  course:{'':'All courses',breakfast:'Breakfast',main:'Main',side:'Sides',soup:'Soup',salad:'Salad',sauce:'Sauces',bread:'Breads & bakes',dessert:'Desserts',snack:'Snacks',drink:'Drinks',basic:'Basics'},
+  diff:{easy:'Easy',medium:'Medium',hard:'Needs focus'},
+  min:'min',serves:'servings',prep:'Prep',cook:'Cook',reg:'Regular',lf:'Low-FODMAP',ing:'Ingredients',steps:'Method',why:'Why?',
+  swaps:'What changed in the low-FODMAP version',noLf:'No honest low-FODMAP version of this dish',alt:'Closest alternative',tips:'Tips',video:'Filming idea',
+  back:'All recipes',loading:'Loading recipes…',noRes:'No results.',err:'Recipes failed to load. Try refreshing.',lfCheck:'Check portions in the Monash app.',print:'Print',twists:'What if…?',twLf:'Low-FODMAP'}};
+const t=k=>k.split('.').reduce((o,p)=>o&&o[p],T[lang])??k;
+const tx=o=>o&&typeof o==='object'?(o[lang]||o[lang==='ar'?'en':'ar']||''):String(o??'');
+const CUIS=['egyptian','saudi','arab','world','twist','basics'],COURSES=['breakfast','main','side','soup','salad','sauce','bread','dessert','snack','drink','basic'];
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langBtn').textContent=lang==='ar'?'EN':'عربي';try{localStorage.setItem('ak-lang',lang)}catch(e){}}
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang();route()};
+
+let RECS=new Map(),state='loading';
+const L=x=>x&&typeof x==='object'?{ar:String(x.ar||x.en||''),en:String(x.en||x.ar||'')}:{ar:String(x||''),en:String(x||'')};
+const num=v=>typeof v==='number'&&isFinite(v)?v:(v!=null&&v!==''&&!isNaN(+v)?+v:null);
+function nIng(a){return(Array.isArray(a)?a:[]).map(i=>({g:i&&i.g?L(i.g):null,q:num(i&&i.q),u:L(i&&i.u),n:L(i&&i.n),note:i&&i.note?L(i.note):null})).filter(i=>i.n.ar||i.n.en)}
+function nSteps(a){return(Array.isArray(a)?a:[]).map(s=>({t:L(s&&s.t),why:s&&s.why?L(s.why):null})).filter(s=>s.t.ar||s.t.en)}
+function norm(r){if(!r||typeof r!=='object')return null;const v=r.versions||{},reg=v.reg||{},lf=v.lf||{};
+  const o={cuisine:CUIS.includes(r.cuisine)?r.cuisine:'world',region:L(r.region),course:COURSES.includes(r.course)?r.course:'main',title:L(r.title),hook:L(r.hook),
+    serves:Math.max(1,Math.min(30,num(r.serves)||4)),prep:num(r.prep)||0,cook:num(r.cook)||0,diff:['easy','medium','hard'].includes(r.diff)?r.diff:'medium',
+    tags:(Array.isArray(r.tags)?r.tags:[]).map(String).slice(0,12),
+    versions:{reg:{ing:nIng(reg.ing),steps:nSteps(reg.steps)},lf:lf.possible===false?{possible:false,note:L(lf.note),alt:L(lf.alt)}:
+      {possible:true,ing:nIng(lf.ing),steps:nSteps(lf.steps),swaps:(Array.isArray(lf.swaps)?lf.swaps:[]).map(s=>({from:L(s.from),to:L(s.to),why:L(s.why)})),note:lf.note?L(lf.note):null}},
+    tips:(Array.isArray(r.tips)?r.tips:[]).map(L),video:r.video?L(r.video):null,
+    twists:(Array.isArray(r.twists)?r.twists:[]).map(x=>({title:L(x&&x.title),idea:L(x&&x.idea),why:L(x&&x.why),lf:x&&x.lf?L(x.lf):null})).filter(x=>x.title.ar||x.title.en).slice(0,4)};
+  if(!o.title.ar&&!o.title.en)return null;if(o.versions.reg.ing.length<2||o.versions.reg.steps.length<2)return null;
+  if(o.versions.lf.possible&&(o.versions.lf.ing.length<2||o.versions.lf.steps.length<2))o.versions.lf={possible:false,note:L({ar:'نسخة اللو فودماب لسه ناقصة',en:'Low-FODMAP version incomplete'}),alt:L('')};
+  return o}
+fetch('recipes.json').then(r=>r.json()).then(a=>{const m=new Map();(Array.isArray(a)?a:[]).forEach(x=>{if(x&&x.id){const n=norm(x);if(n)m.set(x.id,n)}});RECS=m;state='ok';route()})
+  .catch(()=>{state='err';route()});
+
+function fq(v){if(v==null)return'';if(v>=100)return String(Math.round(v/5)*5);if(v>=10)return String(Math.round(v));
+  const w=Math.floor(v),f=v-w,F=[[0,''],[.125,'⅛'],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']];
+  let best=F[0];for(const x of F)if(Math.abs(f-x[0])<Math.abs(f-best[0]))best=x;
+  const W=best[0]===1?w+1:w;return(W?String(W):'')+(best[1]||'')||'0'}
+const lfBadge=r=>{const lf=r.versions&&r.versions.lf;return lf&&lf.possible!==false?`<span class="b lf">${t('lf')} ✓</span>`:`<span class="b no">${t('lf')} ✗</span>`};
+
+const F={q:'',cui:'',course:'',lf:false};
+function list(){
+  const app=$('#app');
+  if(!$('#q')){
+    app.innerHTML=`<div class="hero"><div><h1>${t('book')}</h1><div class="small" id="cnt"></div></div></div>
+      <input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(F.q)}">
+      <div class="chips" id="cuiC"></div>
+      <div class="row"><select id="crs" style="width:auto">${['',...COURSES].map(k=>`<option value="${k}"${k===F.course?' selected':''}>${esc(t('course')[k])}</option>`).join('')}</select>
+      <label class="row small" style="cursor:pointer"><input type="checkbox" id="lfc" style="width:22px;height:22px"${F.lf?' checked':''}> ${t('lfOnly')}</label></div>
+      <div id="gridW"></div>`;
+    $('#q').oninput=e=>{F.q=e.target.value;cards()};$('#crs').onchange=e=>{F.course=e.target.value;cards()};$('#lfc').onchange=e=>{F.lf=e.target.checked;cards()};
+  }
+  cards();
+}
+function cards(){
+  $('#cuiC').innerHTML=[['',t('all')],...CUIS.map(k=>[k,t('cui')[k]])].map(([k,n])=>`<button class="chip${k===F.cui?' on':''}" data-c="${k}">${esc(n)}</button>`).join('');
+  $('#cuiC').onclick=e=>{const b=e.target.closest('[data-c]');if(b){F.cui=b.dataset.c;cards()}};
+  const q=F.q.trim().toLowerCase();
+  const all=[...RECS.entries()].map(([id,r])=>Object.assign({id},r));
+  const ls=all.filter(r=>(!F.cui||r.cuisine===F.cui)&&(!F.course||r.course===F.course)&&(!F.lf||(r.versions.lf.possible!==false))&&
+    (!q||[r.title.ar,r.title.en,r.region.ar,r.region.en,...(r.tags||[])].some(s=>String(s||'').toLowerCase().includes(q))))
+    .sort((a,b)=>tx(a.title).localeCompare(tx(b.title),lang));
+  $('#cnt').textContent=state==='ok'?`${all.length} ${t('recipes')}`:'';
+  $('#gridW').innerHTML=state==='loading'?`<p class="small">${t('loading')}</p>`:state==='err'?`<p>${t('err')}</p>`:!ls.length?`<p>${t('noRes')}</p>`:
+    `<div class="grid">${ls.map(r=>`<a class="card" href="#r-${esc(r.id)}"><div class="meta">${esc(tx(r.region))} · ${esc(t('course')[r.course]||'')}</div>
+      <h3>${esc(tx(r.title))}</h3><div class="small">${esc(tx(r.hook))}</div>
+      <div class="meta">${(r.prep||0)+(r.cook||0)} ${t('min')} · ${r.serves||''} ${t('serves')} · ${t('diff')[r.diff]||''}</div><div class="meta">${lfBadge(r)}</div></a>`).join('')}</div>`;
+}
+
+const cur={id:null,ver:'reg',serves:null,done:{}};
+function recipe(id){
+  const r=RECS.get(id);const app=$('#app');
+  if(!r){app.innerHTML=`<p>${state==='loading'?t('loading'):t('noRes')}</p><a href="#">${t('back')}</a>`;return}
+  if(cur.id!==id){cur.id=id;cur.ver='reg';cur.serves=r.serves;cur.done={}}
+  document.title=tx(r.title)+" · Amr's Kitchen";
+  const lf=r.versions.lf||{possible:false},V=cur.ver==='lf'&&lf.possible!==false?lf:r.versions.reg,f=(cur.serves||r.serves)/(r.serves||1);
+  let lastG='';
+  const ing=(V.ing||[]).map((i,k)=>{const g=i.g&&tx(i.g)!==lastG?`<li class="grp" style="display:block;border:0">${esc(tx(i.g))}</li>`:'';if(i.g)lastG=tx(i.g);
+    const key=cur.ver+k;return g+`<li class="${cur.done[key]?'done':''}"><input type="checkbox" data-k="${key}"${cur.done[key]?' checked':''} aria-label="✓"><span>${i.q!=null?`<span class="q">${fq(i.q*f)} ${esc(tx(i.u))}</span> `:''}${esc(tx(i.n))}${i.note&&tx(i.note)?` <span class="small">— ${esc(tx(i.note))}</span>`:''}</span></li>`}).join('');
+  const steps=(V.steps||[]).map(s=>`<li><div>${esc(tx(s.t))}${s.why&&tx(s.why)?`<div class="why"><b>${t('why')}</b> ${esc(tx(s.why))}</div>`:''}</div></li>`).join('');
+  app.innerHTML=`<a href="#" class="small noprint">← ${t('back')}</a>
+  <div class="rhead"><div class="meta">${esc(tx(r.region))} · ${esc(t('course')[r.course]||'')} · ${lfBadge(r)}</div>
+   <h1>${esc(tx(r.title))}</h1><div class="hook">${esc(tx(r.hook))}</div>
+   <div class="meta">${t('prep')} ${r.prep||0} ${t('min')} · ${t('cook')} ${r.cook||0} ${t('min')} · ${t('diff')[r.diff]||''}</div>
+   <div class="row"><div class="ver" role="tablist"><button id="vReg" class="${cur.ver==='reg'?'on':''}">${t('reg')}</button><button id="vLf" class="${cur.ver==='lf'?'lfon':''}">${t('lf')}${lf.possible===false?' ✗':''}</button></div>
+    <div class="stepper"><button id="sm" aria-label="−">−</button><b>${cur.serves}</b> ${t('serves')}<button id="sp" aria-label="+">+</button></div>
+    <button id="prB" class="noprint">${t('print')}</button></div></div>
+  ${cur.ver==='lf'&&lf.possible===false?`<div class="box warn"><h3 style="font-size:18px">${t('noLf')}</h3><p>${esc(tx(lf.note))}</p>${tx(lf.alt)?`<p><b>${t('alt')}:</b> ${esc(tx(lf.alt))}</p>`:''}</div>`:`
+  ${cur.ver==='lf'?`<div class="box lf"><h3>${t('swaps')}</h3>${(lf.swaps||[]).map(s=>`<div class="swap"><div class="ft"><s>${esc(tx(s.from))}</s> ← ${esc(tx(s.to))}</div><div class="small" style="color:inherit">${esc(tx(s.why))}</div></div>`).join('')}
+    <p class="small" style="color:inherit;margin:8px 0 0">${lf.note&&tx(lf.note)?esc(tx(lf.note))+' ':''}${t('lfCheck')}</p></div>`:''}
+  <div class="cols"><section class="sec"><h2>${t('ing')}</h2><ul class="ing" id="ingL">${ing}</ul></section>
+   <section class="sec"><h2>${t('steps')}</h2><ol class="steps">${steps}</ol></section></div>`}
+  ${(r.tips||[]).length?`<div class="box plain"><h3 style="font-size:17px;margin-bottom:6px">${t('tips')}</h3><ul style="margin:0;padding-inline-start:20px">${r.tips.map(x=>`<li>${esc(tx(x))}</li>`).join('')}</ul></div>`:''}
+  ${(r.twists||[]).length?`<section class="sec" style="margin-top:22px"><h2>${t('twists')}</h2><div class="grid" style="margin-top:0">${r.twists.map(x=>`<div class="card"><h3 style="font-size:17px">${esc(tx(x.title))}</h3><div>${esc(tx(x.idea))}</div><div class="why" style="margin:0"><b>${t('why')}</b> ${esc(tx(x.why))}</div>${x.lf&&tx(x.lf)?`<div class="small"><span class="b lf">${t('twLf')}</span> ${esc(tx(x.lf))}</div>`:''}</div>`).join('')}</div></section>`:''}
+  ${r.video&&tx(r.video)?`<div class="box plain"><h3 style="font-size:17px;margin-bottom:6px">${t('video')}</h3><p style="margin:0">${esc(tx(r.video))}</p></div>`:''}`;
+  $('#vReg').onclick=()=>{cur.ver='reg';recipe(id)};$('#vLf').onclick=()=>{cur.ver='lf';recipe(id)};
+  $('#sm').onclick=()=>{cur.serves=Math.max(1,cur.serves-1);recipe(id)};$('#sp').onclick=()=>{cur.serves=Math.min(40,cur.serves+1);recipe(id)};
+  const il=$('#ingL');if(il)il.onchange=e=>{const k=e.target.dataset.k;if(!k)return;cur.done[k]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked)};
+  $('#prB').onclick=()=>{try{window.print()}catch(e){}};
+}
+
+function route(){const h=decodeURIComponent(location.hash.replace(/^#/,''));
+  if(h.startsWith('r-'))recipe(h.slice(2));
+  else{cur.id=null;document.title="Amr's Kitchen · كتاب الوصفات";$('#app').innerHTML='';list()}}
+window.addEventListener('hashchange',()=>{window.scrollTo(0,0);route()});
+$('#brand').onclick=e=>{e.preventDefault();location.hash=''};
+applyLang();route();
+}
+</script>
+</body>
+</html>
