@@ -153,7 +153,7 @@ function norm(r){if(!r||typeof r!=='object')return null;const v=r.versions||{},r
   if(!o.title.ar&&!o.title.en)return null;if(o.versions.reg.ing.length<2||o.versions.reg.steps.length<2)return null;
   if(o.versions.lf.possible&&(o.versions.lf.ing.length<2||o.versions.lf.steps.length<2))o.versions.lf={possible:false,note:L({ar:'نسخة اللو فودماب لسه ناقصة',en:'Low-FODMAP version incomplete'}),alt:L('')};
   return o}
-fetch('recipes.json').then(r=>r.json()).then(a=>{const m=new Map();(Array.isArray(a)?a:[]).forEach(x=>{if(x&&x.id){const n=norm(x);if(n)m.set(x.id,n)}});RECS=m;state='ok';route()})
+fetch('recipes.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>{const m=new Map();(Array.isArray(a)?a:[]).forEach(x=>{if(x&&x.id){const n=norm(x);if(n)m.set(x.id,n)}});RECS=m;state='ok';route()})
   .catch(()=>{state='err';route()});
 
 function fq(v){if(v==null)return'';if(v>=100)return String(Math.round(v/5)*5);if(v>=10)return String(Math.round(v));
