@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans
 h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 input,select{font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;width:100%}
 a{color:inherit}
@@ -24,23 +24,41 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
 .chip{min-height:36px;padding:0 12px;border-radius:20px;font-size:14px;flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .small{font-size:13px;color:var(--mut)}
+.lbl{display:block;font:600 14px "Readex Pro",sans-serif;margin:0 0 4px}
 .hero{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .hero h1{font-size:clamp(30px,5vw,44px)}
+.recent{margin:0 0 12px}.recent h2{font-size:15px;color:var(--mut);margin:0}
+.recent a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:20px;border:1px solid var(--line);font-size:14px;text-decoration:none;white-space:nowrap;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;text-decoration:none;color:inherit}
-a.card:hover{border-color:var(--acc)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;color:inherit}
+.card:hover{border-color:var(--acc)}
 .card h3{font-size:18px}
+.clink{text-decoration:none;color:inherit}.clink::after{content:"";position:absolute;inset:0;border-radius:14px}
+.clink:focus-visible{outline:none}.clink:focus-visible::after{outline:3px solid var(--acc);outline-offset:2px}
+.card .b.lf,.card .fav{position:relative;z-index:1}
+.fav{min-height:36px;min-width:36px;padding:0 8px;border-radius:20px;font-size:17px;line-height:1;margin-inline-start:auto}
+.fav[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mut);align-items:center}
 .b{border-radius:20px;padding:1px 9px;font-size:12px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
 .b.lf{background:var(--lfbg);color:var(--lf);border-color:transparent}
+a.b.lf{text-decoration:none;padding:4px 10px}a.b.lf:hover{text-decoration:underline}
 .b.no{color:var(--warn)}
 .rhead{display:grid;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .rhead h1{font-size:clamp(28px,5vw,42px)}
 .hook{font-size:18px;color:var(--mut)}
-.ver{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.ver button{border:0;border-radius:0;min-width:120px}
-.ver button.lfon{background:var(--lf);color:var(--bg)}
+.ver{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.ver button{border:0;border-radius:0;min-width:130px;font-weight:600;background:var(--bg)}
+.ver button+button{border-inline-start:2px solid var(--ink)}
+.ver button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.ver button.lft{color:var(--lf)}
+.ver button.lft[aria-selected=true]{background:var(--lf);color:var(--bg)}
+.ver button.lft.none{color:var(--warn)}
+.ver button.lft.none[aria-selected=true]{background:var(--warn);color:#fff}
+.vstate{margin:16px 0 0;display:inline-block;border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.vstate.lf{background:var(--lfbg);color:var(--lf);border-color:transparent}
+.disc{margin:6px 0 0;max-width:70ch}
 .stepper{display:inline-flex;align-items:center;gap:6px}.stepper button{min-width:44px;padding:0}
 .cols{display:grid;gap:22px;margin-top:18px}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
@@ -63,9 +81,11 @@ a.card:hover{border-color:var(--acc)}
 .swap .ft{font-weight:600}.swap s{color:var(--warn)}
 .box.plain{background:var(--card);border:1px solid var(--line)}
 .box.warn{background:light-dark(#fde6e3,#3a1714)}
+.box.go{border:1px dashed var(--acc);background:var(--card);font-size:15px}
+.box.go h3{font-size:16px;margin-bottom:4px}
 footer{text-align:center;padding:24px;font-size:13px;color:var(--mut)}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
-@media print{header,footer,.noprint{display:none!important}}
+@media print{header,footer,.noprint,.stepper button{display:none!important}.ver button[aria-selected=false]{display:none}.ver{border-width:1px}.ver button[aria-selected=true]{background:none!important;color:var(--ink)!important}}
 </style>
 </head>
 <body>
@@ -81,25 +101,41 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='ar';try{lang=localStorage.getItem('ak-lang')||'ar'}catch(e){}
 const T={
- ar:{book:'كتاب الوصفات',recipes:'وصفة',search:'دوّر على أكلة أو مكوّن',all:'الكل',lfOnly:'ليها نسخة لو فودماب بس',
+ ar:{book:'كتاب الوصفات',recipes:'وصفة',search:'دوّر على أكلة أو مكوّن',searchL:'ابحث في الوصفات',all:'الكل',lfOnly:'اعرض الوصفات اللي لها نسخة Low-FODMAP',
   cui:{egyptian:'مصري',saudi:'سعودي',arab:'عربي',world:'عالمي',twist:'افتكاسات',basics:'أساسيات'},
   course:{'':'كل الأنواع',breakfast:'فطار',main:'طبق رئيسي',side:'أطباق جانبية',soup:'شوربة',salad:'سلطة',sauce:'صوصات',bread:'عيش ومخبوزات',dessert:'حلويات',snack:'سناكس',drink:'مشروبات',basic:'أساسيات'},
   diff:{easy:'سهلة',medium:'متوسطة',hard:'محتاجة تركيز'},
   min:'دقيقة',serves:'أفراد',prep:'تحضير',cook:'طبخ',reg:'العادية',lf:'لو فودماب',ing:'المقادير',steps:'الطريقة',why:'ليه؟',
-  swaps:'اللي اتغيّر في نسخة اللو فودماب',noLf:'مفيش نسخة لو فودماب أمينة للأكلة دي',alt:'بديل قريب',tips:'نصايح',video:'فكرة التصوير',
-  back:'كل الوصفات',loading:'بيحمّل الوصفات…',noRes:'مفيش نتايج.',err:'الوصفات محملتش. جرّب تعمل ريفرش.',lfCheck:'شيّك الحصص على تطبيق Monash.',print:'اطبع',twists:'لو عملنا…؟',twLf:'لو فودماب'},
- en:{book:'Recipe Book',recipes:'recipes',search:'Search a dish or ingredient',all:'All',lfOnly:'Has a low-FODMAP version',
+  swaps:'اللي اتغيّر في نسخة اللو فودماب',noLf:'لا توجد نسخة Low-FODMAP موثوقة لهذه الوصفة',alt:'بديل قريب',tips:'نصايح',video:'فكرة التصوير',
+  back:'كل الوصفات',loading:'بيحمّل الوصفات…',noRes:'مفيش نتايج.',err:'الوصفات محملتش. جرّب تعمل ريفرش.',lfCheck:'شيّك الحصص على تطبيق Monash.',print:'اطبع',twists:'لو عملنا…؟',twLf:'لو فودماب',
+  verL:'نسخة الوصفة',regState:'النسخة العادية — لها بديل Low-FODMAP',regNoLf:'النسخة العادية — لا توجد نسخة Low-FODMAP موثوقة لهذه الوصفة',lfState:'نسخة Low-FODMAP — التزم بالحصة المحددة',
+  lfDisc:'هذه وصفة معدّلة لتكون منخفضة FODMAP بحصص محددة، وليست اعتمادًا طبيًا أو منتجًا معتمدًا. راجع تطبيق Monash وملصق المنتج.',openLf:'افتح نسخة لو فودماب',
+  quick:'أقل من 30 دقيقة',easy:'سهلة',film:'مناسبة للتصوير',week:'وجبة أسبوعية',favs:'المفضلة',more:'فلاتر عملية',recent:'آخر وصفات فتحتها',
+  favAdd:'ضيف للمفضلة',favRem:'شيل من المفضلة',favOn:'في المفضلة',
+  goT:'قاعدة زيت التوم البيتي',goX:'الجاهز: اتبع الملصق. البيتي: يدخل التلاجة فورًا أول ما يبرد، ويتستعمل خلال 3 أيام بالكتير أو يتفرّز، وأبدًا مايتسابش برّه التلاجة. في نسخة اللو فودماب: فصوص توم كاملة من غير هرس ولا تقطيع، بتطعّم الزيت على نار هادية وبعدين تتشال وتترمي خالص، ماتتاكلش.'},
+ en:{book:'Recipe Book',recipes:'recipes',search:'Search a dish or ingredient',searchL:'Search recipes',all:'All',lfOnly:'Show recipes that have a Low-FODMAP version',
   cui:{egyptian:'Egyptian',saudi:'Saudi',arab:'Arab',world:'International',twist:'Twists',basics:'Basics'},
   course:{'':'All courses',breakfast:'Breakfast',main:'Main',side:'Sides',soup:'Soup',salad:'Salad',sauce:'Sauces',bread:'Breads & bakes',dessert:'Desserts',snack:'Snacks',drink:'Drinks',basic:'Basics'},
   diff:{easy:'Easy',medium:'Medium',hard:'Needs focus'},
   min:'min',serves:'servings',prep:'Prep',cook:'Cook',reg:'Regular',lf:'Low-FODMAP',ing:'Ingredients',steps:'Method',why:'Why?',
-  swaps:'What changed in the low-FODMAP version',noLf:'No honest low-FODMAP version of this dish',alt:'Closest alternative',tips:'Tips',video:'Filming idea',
-  back:'All recipes',loading:'Loading recipes…',noRes:'No results.',err:'Recipes failed to load. Try refreshing.',lfCheck:'Check portions in the Monash app.',print:'Print',twists:'What if…?',twLf:'Low-FODMAP'}};
+  swaps:'What changed in the low-FODMAP version',noLf:'There is no reliable Low-FODMAP version of this recipe',alt:'Closest alternative',tips:'Tips',video:'Filming idea',
+  back:'All recipes',loading:'Loading recipes…',noRes:'No results.',err:'Recipes failed to load. Try refreshing.',lfCheck:'Check portions in the Monash app.',print:'Print',twists:'What if…?',twLf:'Low-FODMAP',
+  verL:'Recipe version',regState:'Regular version — has a Low-FODMAP alternative',regNoLf:'Regular version — there is no reliable Low-FODMAP version of this recipe',lfState:'Low-FODMAP version — stick to the stated portion',
+  lfDisc:'This recipe is adapted to be low in FODMAPs at the stated portions. It is not medical advice or a certified product. Check the Monash app and the product label.',openLf:'Open the Low-FODMAP version',
+  quick:'Under 30 min',easy:'Easy',film:'Good for filming',week:'Weekly meal',favs:'Favourites',more:'Practical filters',recent:'Recently opened',
+  favAdd:'Add to favourites',favRem:'Remove from favourites',favOn:'In favourites',
+  goT:'Homemade garlic oil rule',goX:'Store-bought: follow the label. Homemade: into the fridge as soon as it has cooled, use within 3 days at most or freeze it, and never leave it out of the fridge. In the Low-FODMAP version: whole garlic cloves, not crushed or sliced, flavour the oil over low heat and are then removed and thrown away; never eat them.'}};
 const t=k=>k.split('.').reduce((o,p)=>o&&o[p],T[lang])??k;
 const tx=o=>o&&typeof o==='object'?(o[lang]||o[lang==='ar'?'en':'ar']||''):String(o??'');
 const CUIS=['egyptian','saudi','arab','world','twist','basics'],COURSES=['breakfast','main','side','soup','salad','sauce','bread','dessert','snack','drink','basic'];
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langBtn').textContent=lang==='ar'?'EN':'عربي';try{localStorage.setItem('ak-lang',lang)}catch(e){}}
-$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang();route()};
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang();$('#app').innerHTML='';route()};
+
+/* favourites and recently opened live in this browser only */
+const store={get(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v.map(String):[]}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let FAV=new Set(store.get('ak-fav')),RECENT=store.get('ak-recent');
+function toggleFav(id){FAV.has(id)?FAV.delete(id):FAV.add(id);store.set('ak-fav',[...FAV])}
+function pushRecent(id){RECENT=[id,...RECENT.filter(x=>x!==id)].slice(0,8);store.set('ak-recent',RECENT)}
 
 let RECS=new Map(),state='loading';
 const L=x=>x&&typeof x==='object'?{ar:String(x.ar||x.en||''),en:String(x.en||x.ar||'')}:{ar:String(x||''),en:String(x||'')};
@@ -124,72 +160,109 @@ function fq(v){if(v==null)return'';if(v>=100)return String(Math.round(v/5)*5);if
   const w=Math.floor(v),f=v-w,F=[[0,''],[.125,'⅛'],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']];
   let best=F[0];for(const x of F)if(Math.abs(f-x[0])<Math.abs(f-best[0]))best=x;
   const W=best[0]===1?w+1:w;return(W?String(W):'')+(best[1]||'')||'0'}
-const lfBadge=r=>{const lf=r.versions&&r.versions.lf;return lf&&lf.possible!==false?`<span class="b lf">${t('lf')} ✓</span>`:`<span class="b no">${t('lf')} ✗</span>`};
+const hasLf=r=>!!(r.versions&&r.versions.lf&&r.versions.lf.possible!==false);
+const href=(id,v)=>'#r-'+encodeURIComponent(id)+(v==='lf'?'/lf':'');
+/* the green mark on a card is a link straight to the Low-FODMAP tab */
+const lfBadge=(r,id)=>hasLf(r)?`<a class="b lf" href="${href(id,'lf')}" aria-label="${esc(t('openLf'))}: ${esc(tx(r.title))}">${t('lf')} ✓</a>`:`<span class="b no">${t('lf')} ✗</span>`;
+const favBtn=id=>`<button class="fav noprint" data-fav="${esc(id)}" aria-pressed="${FAV.has(id)}" aria-label="${esc(FAV.has(id)?t('favRem'):t('favAdd'))}">${FAV.has(id)?'★':'☆'}</button>`;
 
-const F={q:'',cui:'',course:'',lf:false};
+/* practical filters: one rule each, so they also cover recipes added later */
+const FILM_TAGS=new Set(['street food','street-food','fried','crispy','cheese','grill','shawarma','sandwich','dip','burger','wrap','kofta']);
+const total=r=>(r.prep||0)+(r.cook||0);
+const PF={quick:r=>total(r)<=30,easy:r=>r.diff==='easy',
+  film:r=>!!(r.video&&tx(r.video))&&r.diff!=='hard'&&(r.cuisine==='twist'||['snack','dessert'].includes(r.course)||(r.tags||[]).some(x=>FILM_TAGS.has(x))),
+  week:r=>r.course==='main'&&total(r)<=60&&r.diff!=='hard',favs:r=>FAV.has(r.id)};
+
+const F={q:'',cui:'',course:'',lf:false,on:new Set()};
 function list(){
   const app=$('#app');
   if(!$('#q')){
     app.innerHTML=`<div class="hero"><div><h1>${t('book')}</h1><div class="small" id="cnt"></div></div></div>
+      <div id="recentW"></div>
+      <label for="q" class="lbl">${t('searchL')}</label>
       <input id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(F.q)}">
-      <div class="chips" id="cuiC"></div>
-      <div class="row"><select id="crs" style="width:auto">${['',...COURSES].map(k=>`<option value="${k}"${k===F.course?' selected':''}>${esc(t('course')[k])}</option>`).join('')}</select>
-      <label class="row small" style="cursor:pointer"><input type="checkbox" id="lfc" style="width:22px;height:22px"${F.lf?' checked':''}> ${t('lfOnly')}</label></div>
+      <div class="chips" id="cuiC" role="group" aria-label="${esc(t('all'))}"></div>
+      <div class="chips" id="pfC" role="group" aria-label="${esc(t('more'))}"></div>
+      <div class="row"><select id="crs" style="width:auto" aria-label="${esc(t('course')[''])}">${['',...COURSES].map(k=>`<option value="${k}"${k===F.course?' selected':''}>${esc(t('course')[k])}</option>`).join('')}</select>
+      <label class="row small" style="cursor:pointer;color:var(--ink)"><input type="checkbox" id="lfc" style="width:22px;height:22px"${F.lf?' checked':''}> ${t('lfOnly')}</label></div>
       <div id="gridW"></div>`;
     $('#q').oninput=e=>{F.q=e.target.value;cards()};$('#crs').onchange=e=>{F.course=e.target.value;cards()};$('#lfc').onchange=e=>{F.lf=e.target.checked;cards()};
+    $('#gridW').onclick=e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();const id=b.dataset.fav;toggleFav(id);
+      if(F.on.has('favs'))cards();else{b.setAttribute('aria-pressed',FAV.has(id));b.textContent=FAV.has(id)?'★':'☆';b.setAttribute('aria-label',FAV.has(id)?t('favRem'):t('favAdd'))}};
   }
+  const rec=RECENT.filter(id=>RECS.has(id));
+  $('#recentW').innerHTML=rec.length?`<nav class="recent noprint" aria-labelledby="recH"><h2 id="recH">${t('recent')}</h2><div class="chips">${rec.map(id=>`<a href="${href(id)}">${esc(tx(RECS.get(id).title))}</a>`).join('')}</div></nav>`:'';
   cards();
 }
 function cards(){
-  $('#cuiC').innerHTML=[['',t('all')],...CUIS.map(k=>[k,t('cui')[k]])].map(([k,n])=>`<button class="chip${k===F.cui?' on':''}" data-c="${k}">${esc(n)}</button>`).join('');
-  $('#cuiC').onclick=e=>{const b=e.target.closest('[data-c]');if(b){F.cui=b.dataset.c;cards()}};
+  $('#cuiC').innerHTML=[['',t('all')],...CUIS.map(k=>[k,t('cui')[k]])].map(([k,n])=>`<button class="chip${k===F.cui?' on':''}" data-c="${k}" aria-pressed="${k===F.cui}">${esc(n)}</button>`).join('');
+  $('#cuiC').onclick=e=>{const b=e.target.closest('[data-c]');if(b){F.cui=b.dataset.c;cards();const nb=$(`#cuiC [data-c="${F.cui}"]`);if(nb)nb.focus()}};
+  $('#pfC').innerHTML=['quick','easy','film','week','favs'].map(k=>`<button class="chip" data-p="${k}" aria-pressed="${F.on.has(k)}">${k==='favs'?'★ ':''}${esc(t(k))}</button>`).join('');
+  $('#pfC').onclick=e=>{const b=e.target.closest('[data-p]');if(b){const k=b.dataset.p;F.on.has(k)?F.on.delete(k):F.on.add(k);cards();const nb=$(`#pfC [data-p="${k}"]`);if(nb)nb.focus()}};
   const q=F.q.trim().toLowerCase();
   const all=[...RECS.entries()].map(([id,r])=>Object.assign({id},r));
-  const ls=all.filter(r=>(!F.cui||r.cuisine===F.cui)&&(!F.course||r.course===F.course)&&(!F.lf||(r.versions.lf.possible!==false))&&
+  const ls=all.filter(r=>(!F.cui||r.cuisine===F.cui)&&(!F.course||r.course===F.course)&&(!F.lf||hasLf(r))&&[...F.on].every(k=>PF[k](r))&&
     (!q||[r.title.ar,r.title.en,r.region.ar,r.region.en,...(r.tags||[])].some(s=>String(s||'').toLowerCase().includes(q))))
     .sort((a,b)=>tx(a.title).localeCompare(tx(b.title),lang));
   $('#cnt').textContent=state==='ok'?`${all.length} ${t('recipes')}`:'';
   $('#gridW').innerHTML=state==='loading'?`<p class="small">${t('loading')}</p>`:state==='err'?`<p>${t('err')}</p>`:!ls.length?`<p>${t('noRes')}</p>`:
-    `<div class="grid">${ls.map(r=>`<a class="card" href="#r-${esc(r.id)}"><div class="meta">${esc(tx(r.region))} · ${esc(t('course')[r.course]||'')}</div>
-      <h3>${esc(tx(r.title))}</h3><div class="small">${esc(tx(r.hook))}</div>
-      <div class="meta">${(r.prep||0)+(r.cook||0)} ${t('min')} · ${r.serves||''} ${t('serves')} · ${t('diff')[r.diff]||''}</div><div class="meta">${lfBadge(r)}</div></a>`).join('')}</div>`;
+    `<p class="small" aria-live="polite" style="margin:10px 0 0">${ls.length} ${t('recipes')}</p><div class="grid">${ls.map(r=>`<article class="card"><div class="meta">${esc(tx(r.region))} · ${esc(t('course')[r.course]||'')}</div>
+      <h3><a class="clink" href="${href(r.id,F.lf&&hasLf(r)?'lf':'reg')}">${esc(tx(r.title))}</a></h3><div class="small">${esc(tx(r.hook))}</div>
+      <div class="meta">${total(r)} ${t('min')} · ${r.serves||''} ${t('serves')} · ${t('diff')[r.diff]||''}</div><div class="meta">${lfBadge(r,r.id)}${favBtn(r.id)}</div></article>`).join('')}</div>`;
 }
 
+const GO_RE=/garlic[- ]infused|garlic oil/i;
 const cur={id:null,ver:'reg',serves:null,done:{}};
-function recipe(id){
+function setHash(id,v){try{history.replaceState(null,'',href(id,v))}catch(e){}}
+function recipe(id,want,focusId){
   const r=RECS.get(id);const app=$('#app');
   if(!r){app.innerHTML=`<p>${state==='loading'?t('loading'):t('noRes')}</p><a href="#">${t('back')}</a>`;return}
-  if(cur.id!==id){cur.id=id;cur.ver='reg';cur.serves=r.serves;cur.done={}}
+  if(cur.id!==id){cur.id=id;cur.ver=want||'reg';cur.serves=r.serves;cur.done={};pushRecent(id)}else if(want)cur.ver=want;
   document.title=tx(r.title)+" · Amr's Kitchen";
-  const lf=r.versions.lf||{possible:false},V=cur.ver==='lf'&&lf.possible!==false?lf:r.versions.reg,f=(cur.serves||r.serves)/(r.serves||1);
+  const lf=r.versions.lf||{possible:false},lfOk=lf.possible!==false,isLf=cur.ver==='lf',V=isLf&&lfOk?lf:r.versions.reg,f=(cur.serves||r.serves)/(r.serves||1);
   let lastG='';
   const ing=(V.ing||[]).map((i,k)=>{const g=i.g&&tx(i.g)!==lastG?`<li class="grp" style="display:block;border:0">${esc(tx(i.g))}</li>`:'';if(i.g)lastG=tx(i.g);
-    const key=cur.ver+k;return g+`<li class="${cur.done[key]?'done':''}"><input type="checkbox" data-k="${key}"${cur.done[key]?' checked':''} aria-label="✓"><span>${i.q!=null?`<span class="q">${fq(i.q*f)} ${esc(tx(i.u))}</span> `:''}${esc(tx(i.n))}${i.note&&tx(i.note)?` <span class="small">— ${esc(tx(i.note))}</span>`:''}</span></li>`}).join('');
+    const key=cur.ver+k;return g+`<li class="${cur.done[key]?'done':''}"><input type="checkbox" data-k="${key}"${cur.done[key]?' checked':''} aria-label="✓ ${esc(tx(i.n))}"><span>${i.q!=null?`<span class="q">${fq(i.q*f)} ${esc(tx(i.u))}</span> `:''}${esc(tx(i.n))}${i.note&&tx(i.note)?` <span class="small">— ${esc(tx(i.note))}</span>`:''}</span></li>`}).join('');
   const steps=(V.steps||[]).map(s=>`<li><div>${esc(tx(s.t))}${s.why&&tx(s.why)?`<div class="why"><b>${t('why')}</b> ${esc(tx(s.why))}</div>`:''}</div></li>`).join('');
+  const usesGO=id==='bs1-garlic-infused-oil'||(V.ing||[]).some(i=>GO_RE.test(i.n.en+' '+(i.note?i.note.en:'')));
+  const tab=(v,label,cls)=>`<button role="tab" id="tab-${v}" class="${cls}" aria-selected="${cur.ver===v}" aria-controls="verPanel" tabindex="${cur.ver===v?0:-1}">${label}</button>`;
+  const fav=FAV.has(id);
   app.innerHTML=`<a href="#" class="small noprint">← ${t('back')}</a>
-  <div class="rhead"><div class="meta">${esc(tx(r.region))} · ${esc(t('course')[r.course]||'')} · ${lfBadge(r)}</div>
+  <div class="rhead"><div class="meta">${esc(tx(r.region))} · ${esc(t('course')[r.course]||'')}</div>
    <h1>${esc(tx(r.title))}</h1><div class="hook">${esc(tx(r.hook))}</div>
    <div class="meta">${t('prep')} ${r.prep||0} ${t('min')} · ${t('cook')} ${r.cook||0} ${t('min')} · ${t('diff')[r.diff]||''}</div>
-   <div class="row"><div class="ver" role="tablist"><button id="vReg" class="${cur.ver==='reg'?'on':''}">${t('reg')}</button><button id="vLf" class="${cur.ver==='lf'?'lfon':''}">${t('lf')}${lf.possible===false?' ✗':''}</button></div>
-    <div class="stepper"><button id="sm" aria-label="−">−</button><b>${cur.serves}</b> ${t('serves')}<button id="sp" aria-label="+">+</button></div>
+   <div class="row"><div class="ver" role="tablist" aria-label="${esc(t('verL'))}" id="verT">${tab('reg',t('reg'),'')}${tab('lf',t('lf')+(lfOk?'':' ✗'),'lft'+(lfOk?'':' none'))}</div>
+    <div class="stepper"><button id="sm" aria-label="− ${t('serves')}">−</button><b aria-live="polite">${cur.serves}</b> ${t('serves')}<button id="sp" aria-label="+ ${t('serves')}">+</button></div>
+    <button id="favB" class="noprint" aria-pressed="${fav}">${fav?'★ '+t('favOn'):'☆ '+t('favAdd')}</button>
     <button id="prB" class="noprint">${t('print')}</button></div></div>
-  ${cur.ver==='lf'&&lf.possible===false?`<div class="box warn"><h3 style="font-size:18px">${t('noLf')}</h3><p>${esc(tx(lf.note))}</p>${tx(lf.alt)?`<p><b>${t('alt')}:</b> ${esc(tx(lf.alt))}</p>`:''}</div>`:`
-  ${cur.ver==='lf'?`<div class="box lf"><h3>${t('swaps')}</h3>${(lf.swaps||[]).map(s=>`<div class="swap"><div class="ft"><s>${esc(tx(s.from))}</s> ← ${esc(tx(s.to))}</div><div class="small" style="color:inherit">${esc(tx(s.why))}</div></div>`).join('')}
+  <div id="verPanel" role="tabpanel" aria-labelledby="tab-${cur.ver}" tabindex="-1">
+  ${isLf&&lfOk?`<p class="vstate lf">● ${t('lfState')}</p><p class="small disc">ⓘ ${t('lfDisc')}</p>`:!isLf?`<p class="vstate">${lfOk?t('regState'):t('regNoLf')}</p>`:''}
+  ${isLf&&!lfOk?`<div class="box warn"><h3 style="font-size:18px">${t('noLf')}</h3><p>${esc(tx(lf.note))}</p>${tx(lf.alt)?`<p><b>${t('alt')}:</b> ${esc(tx(lf.alt))}</p>`:''}</div>`:`
+  ${isLf?`<div class="box lf"><h3>${t('swaps')}</h3>${(lf.swaps||[]).map(s=>`<div class="swap"><div class="ft"><s>${esc(tx(s.from))}</s> ← ${esc(tx(s.to))}</div><div class="small" style="color:inherit">${esc(tx(s.why))}</div></div>`).join('')}
     <p class="small" style="color:inherit;margin:8px 0 0">${lf.note&&tx(lf.note)?esc(tx(lf.note))+' ':''}${t('lfCheck')}</p></div>`:''}
-  <div class="cols"><section class="sec"><h2>${t('ing')}</h2><ul class="ing" id="ingL">${ing}</ul></section>
+  <div class="cols"><section class="sec"><h2>${t('ing')}</h2><ul class="ing" id="ingL">${ing}</ul>
+   ${usesGO?`<div class="box go" id="goRule"><h3>${t('goT')}</h3><p style="margin:0">${t('goX')}</p></div>`:''}</section>
    <section class="sec"><h2>${t('steps')}</h2><ol class="steps">${steps}</ol></section></div>`}
+  </div>
   ${(r.tips||[]).length?`<div class="box plain"><h3 style="font-size:17px;margin-bottom:6px">${t('tips')}</h3><ul style="margin:0;padding-inline-start:20px">${r.tips.map(x=>`<li>${esc(tx(x))}</li>`).join('')}</ul></div>`:''}
   ${(r.twists||[]).length?`<section class="sec" style="margin-top:22px"><h2>${t('twists')}</h2><div class="grid" style="margin-top:0">${r.twists.map(x=>`<div class="card"><h3 style="font-size:17px">${esc(tx(x.title))}</h3><div>${esc(tx(x.idea))}</div><div class="why" style="margin:0"><b>${t('why')}</b> ${esc(tx(x.why))}</div>${x.lf&&tx(x.lf)?`<div class="small"><span class="b lf">${t('twLf')}</span> ${esc(tx(x.lf))}</div>`:''}</div>`).join('')}</div></section>`:''}
   ${r.video&&tx(r.video)?`<div class="box plain"><h3 style="font-size:17px;margin-bottom:6px">${t('video')}</h3><p style="margin:0">${esc(tx(r.video))}</p></div>`:''}`;
-  $('#vReg').onclick=()=>{cur.ver='reg';recipe(id)};$('#vLf').onclick=()=>{cur.ver='lf';recipe(id)};
-  $('#sm').onclick=()=>{cur.serves=Math.max(1,cur.serves-1);recipe(id)};$('#sp').onclick=()=>{cur.serves=Math.min(40,cur.serves+1);recipe(id)};
+  const go=v=>{if(cur.ver===v)return;cur.ver=v;setHash(id,v);recipe(id,null,'tab-'+v)};
+  $('#tab-reg').onclick=()=>go('reg');$('#tab-lf').onclick=()=>go('lf');
+  /* arrow keys move between the two tabs (left = next in Arabic), Home/End jump */
+  $('#verT').onkeydown=e=>{const rtl=document.documentElement.dir==='rtl',nx=rtl?'ArrowLeft':'ArrowRight',pv=rtl?'ArrowRight':'ArrowLeft';
+    let v=null;if(e.key===nx||e.key===pv)v=cur.ver==='reg'?'lf':'reg';else if(e.key==='Home')v='reg';else if(e.key==='End')v='lf';
+    if(v){e.preventDefault();if(v===cur.ver)$('#tab-'+v).focus();else go(v)}};
+  $('#sm').onclick=()=>{cur.serves=Math.max(1,cur.serves-1);recipe(id,null,'sm')};$('#sp').onclick=()=>{cur.serves=Math.min(40,cur.serves+1);recipe(id,null,'sp')};
+  $('#favB').onclick=()=>{toggleFav(id);recipe(id,null,'favB')};
   const il=$('#ingL');if(il)il.onchange=e=>{const k=e.target.dataset.k;if(!k)return;cur.done[k]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked)};
   $('#prB').onclick=()=>{try{window.print()}catch(e){}};
+  if(focusId){const el=document.getElementById(focusId);if(el)el.focus()}
 }
 
 function route(){const h=decodeURIComponent(location.hash.replace(/^#/,''));
-  if(h.startsWith('r-'))recipe(h.slice(2));
-  else{cur.id=null;document.title="Amr's Kitchen · كتاب الوصفات";$('#app').innerHTML='';list()}}
+  if(h.startsWith('r-')){const p=h.slice(2).split('/');recipe(p[0],p[1]==='lf'?'lf':p[1]==='reg'?'reg':null)}
+  else{cur.id=null;document.title="Amr's Kitchen · كتاب الوصفات";if(!$('#q'))$('#app').innerHTML='';list()}}
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);route()});
 $('#brand').onclick=e=>{e.preventDefault();location.hash=''};
 applyLang();route();
